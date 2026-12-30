@@ -7,7 +7,7 @@ import { mirror, sync as syncFolder } from "../integrations/fs-mirror.js";
 import { createMcpServer } from "../integrations/mcp.js";
 import { attachPersonalAgent, resumePersonalSession } from "../integrations/personal.js";
 import { migrationSql } from "../storage/migrate.js";
-import { fail } from "./open.js";
+import { fail, VERSION } from "./open.js";
 import { runServe } from "./serve.js";
 
 export interface CliValues {
@@ -120,7 +120,7 @@ async function runMcp(memory: Memory, subject: string, values: CliValues): Promi
   const scope = (values.scope ?? "write") as Scope;
   if (!SCOPES.includes(scope)) return fail(`--scope is one of ${SCOPES.join(", ")}`);
   const personal = attachPersonalAgent(memory, { user: subject, scope });
-  const server = createMcpServer(memory, { user: subject, scope, agentId: "mcp" });
+  const server = createMcpServer(memory, { user: subject, scope, agentId: "mcp", version: VERSION });
   const write = lineWriter();
   const unlisten = personal.subscribe((nudge) => write(nudge));
   const lines = createInterface({ input: process.stdin });

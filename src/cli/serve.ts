@@ -5,7 +5,7 @@ import type { Memory } from "../core/memory.js";
 import { memoryRoutes } from "../integrations/http.js";
 import { createMcpServer } from "../integrations/mcp.js";
 import { attachPersonalAgent, type PersonalAgent } from "../integrations/personal.js";
-import { fail } from "./open.js";
+import { fail, VERSION } from "./open.js";
 
 const MAX_BODY = 4 * 1024 * 1024;
 const MAX_DISCARD = 64 * 1024 * 1024;
@@ -44,7 +44,7 @@ export function httpServer(
   const digest = (s: string) => createHash("sha256").update(s).digest();
   const expected = digest(`Bearer ${opts.token}`);
   const routes = memoryRoutes(memory, { authorize: () => ({ admin: true }) });
-  const mcp = createMcpServer(memory, opts);
+  const mcp = createMcpServer(memory, { ...opts, version: VERSION });
   return createServer((req, res) => {
     if (!timingSafeEqual(digest(req.headers.authorization ?? ""), expected)) {
       refuse(res, 401, "unauthorized");
