@@ -4,7 +4,7 @@ import { parseArgs } from "node:util";
 import { printMigrations, runCommand } from "./cli/commands.js";
 import { runInit } from "./cli/init.js";
 import { embedderFromEnv, openMemory } from "./cli/local.js";
-import { fail } from "./cli/open.js";
+import { fail, VERSION } from "./cli/open.js";
 import { memoryOptionsForCommand } from "./integrations/personal.js";
 
 const USAGE = `xavier: memory for AI agents
@@ -24,6 +24,7 @@ Commands:
   migrate               Create or upgrade the tables; --sql postgres|sqlite prints the SQL instead
 
 Options:
+  -v, --version         Print the installed version
   --db <where>          A file, or a postgres:// or libsql:// URL ($XAVIER_DB_TOKEN is its token).
                         Default $XAVIER_DB, then ~/.xavier/memory.db
   --user <id>           Whose memory. Default $XAVIER_USER, then "me"
@@ -73,8 +74,13 @@ async function main(argv: string[]): Promise<number> {
       proactive: { type: "string" },
       sql: { type: "string" },
       help: { type: "boolean", short: "h" },
+      version: { type: "boolean", short: "v" },
     },
   });
+  if (values.version) {
+    console.log(VERSION);
+    return 0;
+  }
   const [command, arg] = positionals;
   if (!command || values.help || command === "help") {
     console.log(USAGE);

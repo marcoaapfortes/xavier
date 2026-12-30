@@ -5,6 +5,7 @@ import { nodeSqlite } from "../../src/adapters/node-sqlite.js";
 import type { Scope } from "../../src/agent/tools.js";
 import { httpServer } from "../../src/cli/serve.js";
 import { createMemory } from "../../src/index.js";
+import manifest from "../../package.json" with { type: "json" };
 
 const TOKEN = "a-token-for-this-test";
 const AUTH = { authorization: `Bearer ${TOKEN}`, "content-type": "application/json" };
@@ -40,6 +41,13 @@ describe("xavier serve", () => {
     const { url } = await serve("write");
     expect((await fetch(`${url}/memory/export?user=bob`, { headers: AUTH })).status).toBe(200);
     expect((await fetch(`${url}/other`, { headers: AUTH })).status).toBe(404);
+  });
+
+  it("tells MCP clients the installed version", async () => {
+    const { url } = await serve("write");
+    const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize" });
+    const res = await fetch(`${url}/mcp`, { method: "POST", headers: AUTH, body });
+    expect(await res.json()).toMatchObject({ result: { serverInfo: { name: "xavier", version: manifest.version } } });
   });
 
   it("refuses a request without the token before its body arrives, and one that is too large", async () => {
