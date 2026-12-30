@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.DS_Store
+.env
+.env.*
+!.env.example
+.claude/
+.trev/
+.mcp.json

@@ -1,0 +1,11 @@
+{
+  "path": ["src"],
+  "format": ["typescript"],
+  "ignore": ["**/*.generated.ts", "**/node_modules/**", "**/dist/**"],
+  "minLines": 10,
+  "minTokens": 50,
+  "similarity": 0.8,
+  "reporters": ["console"],
+  "baseline": ".jscpd-baseline.json",
+  "failOnNewClones": 0
+}

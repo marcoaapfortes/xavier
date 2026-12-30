@@ -1,0 +1,268 @@
+{
+  "test/association.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 13
+    },
+    "local/no-inline-comments": {
+      "count": 14
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "test/conformance.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 23
+    },
+    "local/no-inline-comments": {
+      "count": 13
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "test/continuity.ts": {
+    "@typescript-eslint/no-empty-function": {
+      "count": 1
+    },
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 14
+    },
+    "@typescript-eslint/no-unnecessary-type-conversion": {
+      "count": 1
+    },
+    "local/no-inline-comments": {
+      "count": 4
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "test/data.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 10
+    },
+    "local/no-inline-comments": {
+      "count": 1
+    }
+  },
+  "test/embed.ts": {
+    "@typescript-eslint/no-misused-spread": {
+      "count": 1
+    },
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 4
+    },
+    "@typescript-eslint/require-await": {
+      "count": 1
+    },
+    "local/no-inline-comments": {
+      "count": 2
+    }
+  },
+  "test/gardener.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 45
+    },
+    "@typescript-eslint/no-unnecessary-type-conversion": {
+      "count": 5
+    },
+    "local/no-inline-comments": {
+      "count": 7
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "test/node/durable-object.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 2
+    }
+  },
+  "test/node/embeddings.test.ts": {
+    "@typescript-eslint/no-base-to-string": {
+      "count": 1
+    },
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
+    },
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    },
+    "@typescript-eslint/require-await": {
+      "count": 5
+    }
+  },
+  "test/node/eval.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 27
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/restrict-plus-operands": {
+      "count": 1
+    },
+    "local/no-inline-comments": {
+      "count": 6
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "test/node/http.test.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 10
+    },
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 20
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 3
+    }
+  },
+  "test/node/memorybench.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "local/no-inline-comments": {
+      "count": 3
+    }
+  },
+  "test/node/personal.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 16
+    },
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/require-await": {
+      "count": 2
+    },
+    "@typescript-eslint/unbound-method": {
+      "count": 6
+    },
+    "local/no-inline-comments": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "test/node/retrieval.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 3
+    }
+  },
+  "test/node/shims.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unnecessary-type-assertion": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 4
+    },
+    "@typescript-eslint/require-await": {
+      "count": 4
+    },
+    "local/no-inline-comments": {
+      "count": 2
+    }
+  },
+  "test/node/time.test.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 2
+    }
+  },
+  "test/proactivity.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 35
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/require-await": {
+      "count": 3
+    },
+    "local/no-inline-comments": {
+      "count": 17
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "test/read.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 44
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/require-await": {
+      "count": 5
+    },
+    "local/no-inline-comments": {
+      "count": 14
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "test/review.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 34
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "local/no-inline-comments": {
+      "count": 10
+    },
+    "max-lines": {
+      "count": 1
+    }
+  },
+  "test/signals.ts": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 22
+    },
+    "@typescript-eslint/no-unnecessary-type-conversion": {
+      "count": 1
+    },
+    "local/no-inline-comments": {
+      "count": 9
+    },
+    "max-lines": {
+      "count": 1
+    }
+  }
+}

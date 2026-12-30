@@ -1,0 +1,137 @@
+{
+  "name": "xavier",
+  "version": "0.4.0",
+  "description": "Memory for AI agents: Markdown on top, SQLite underneath, runs anywhere.",
+  "type": "module",
+  "license": "MIT",
+  "publishConfig": {
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcoaapfortes/xavier.git"
+  },
+  "homepage": "https://github.com/marcoaapfortes/xavier#readme",
+  "bugs": "https://github.com/marcoaapfortes/xavier/issues",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.16",
+    "pnpm": ">=11"
+  },
+  "bin": {
+    "xavier": "./dist/cli.js"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./local": "./dist/cli/local.js",
+    "./bun-sqlite": "./dist/adapters/bun-sqlite.js",
+    "./better-sqlite3": "./dist/adapters/better-sqlite3.js",
+    "./node-sqlite": "./dist/adapters/node-sqlite.js",
+    "./d1": "./dist/adapters/d1.js",
+    "./durable-object": "./dist/adapters/durable-object.js",
+    "./libsql": "./dist/adapters/libsql.js",
+    "./postgres": "./dist/adapters/postgres.js",
+    "./ai-sdk": "./dist/integrations/ai-sdk.js",
+    "./eve": "./dist/integrations/eve.js",
+    "./flue": "./dist/integrations/flue.js",
+    "./mastra": "./dist/integrations/mastra.js",
+    "./mcp": "./dist/integrations/mcp.js",
+    "./http": "./dist/integrations/http.js",
+    "./fs-mirror": "./dist/integrations/fs-mirror.js",
+    "./claude-memory": "./dist/integrations/claude-memory.js",
+    "./memorybench": "./dist/integrations/memorybench.js",
+    "./eval": "./dist/eval/index.js",
+    "./anthropic": "./dist/integrations/anthropic.js",
+    "./openai": "./dist/integrations/openai.js",
+    "./embeddings": "./dist/integrations/embeddings.js",
+    "./transformers": "./dist/integrations/transformers.js"
+  },
+  "files": [
+    "dist",
+    "migrations",
+    "skills"
+  ],
+  "scripts": {
+    "migrations": "node scripts/embed-migrations.mjs",
+    "skills": "node scripts/embed-skills.mjs",
+    "build": "pnpm migrations && pnpm skills && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint",
+    "lint:files": "node scripts/lint-files.mjs",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "dup": "jscpd",
+    "knip": "knip",
+    "test": "pnpm test:node && pnpm test:bun",
+    "test:node": "vitest run",
+    "test:bun": "bun test test/bun",
+    "validate": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm dup && pnpm knip",
+    "eval": "bun scripts/eval.ts",
+    "eval:retrieval": "bun scripts/retrieval.ts",
+    "changeset": "changeset",
+    "release": "pnpm validate && pnpm build && changeset publish"
+  },
+  "peerDependencies": {
+    "@flue/runtime": "^2.3.1",
+    "@huggingface/transformers": "^3.0.0",
+    "@libsql/client": ">=0.14.0",
+    "@mastra/core": "^1.91.0",
+    "ai": "^7.0.0",
+    "eve": "^1.20.0",
+    "pg": "^8.11.0",
+    "valibot": "^1.1.0"
+  },
+  "peerDependenciesMeta": {
+    "ai": {
+      "optional": true
+    },
+    "@huggingface/transformers": {
+      "optional": true
+    },
+    "@libsql/client": {
+      "optional": true
+    },
+    "pg": {
+      "optional": true
+    },
+    "eve": {
+      "optional": true
+    },
+    "@mastra/core": {
+      "optional": true
+    },
+    "@flue/runtime": {
+      "optional": true
+    },
+    "valibot": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.8",
+    "@changesets/changelog-git": "^1.0.1",
+    "@changesets/cli": "^3.2.0",
+    "@earendil-works/pi-ai": "^1.10.0",
+    "@electric-sql/pglite": "^0.6.3",
+    "@flue/runtime": "^2.3.1",
+    "@huggingface/transformers": "^3.8.1",
+    "@libsql/client": "^0.18.0",
+    "@mastra/core": "^1.91.0",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/bun": "^1.4.3",
+    "@types/node": "^26.6.5",
+    "@types/pg": "^8.23.1",
+    "ai": "^7.0.140",
+    "better-sqlite3": "^13.0.3",
+    "eslint": "^9.39.5",
+    "eve": "^1.20.0",
+    "jscpd": "^5.4.3",
+    "knip": "^6.48.0",
+    "pg": "^8.23.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.73.0",
+    "valibot": "^1.6.0",
+    "vitest": "^5.0.4",
+    "zod": "^4.6.7"
+  }
+}
