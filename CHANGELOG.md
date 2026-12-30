@@ -1,5 +1,11 @@
 # xavier
 
+## 0.4.1
+
+### Patch Changes
+
+- be32b9f: `xavier --version` prints the installed version, and `xavier mcp` and `xavier serve` report it to MCP clients instead of `0.0.0`.
+
 ## 0.4.0
 
 ### Minor Changes
